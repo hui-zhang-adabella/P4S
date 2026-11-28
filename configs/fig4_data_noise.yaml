@@ -1,0 +1,11 @@
+# Fig. 4: all households use the same epsilon, noise added to local raw data.
+experiment: fig4_data_noise
+noise_target: data
+privacy_mode: uniform
+runs:
+  - {label: "ϵ=5",  epsilon: 5,    color: red,    marker: o}
+  - {label: "ϵ=7",  epsilon: 7,    color: orange, marker: s}
+  - {label: "ϵ=10", epsilon: 10,   color: blue,   marker: "^"}
+  - {label: "ϵ=15", epsilon: 15,   color: cyan,   marker: v}
+  - {label: "No DP", epsilon: null, color: green}
+plot: {markevery: 15, legend_loc: lower left, legend_fontsize: 11}

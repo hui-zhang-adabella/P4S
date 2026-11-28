@@ -1,0 +1,15 @@
+# Fig. 7: dynamic adjustment. Every household draws a new epsilon from
+# (5, 7, 10) with probabilities `probs` in every round. 300 rounds.
+experiment: fig7_dynamic_300rounds
+rounds: 300
+noise_target: data
+privacy_mode: dynamic
+epsilon_values: [5, 7, 10]
+# Training loop setting of the original run for this figure.
+accumulate_grads: true
+runs:
+  - {label: "DP: ε prob. 80%-10%-10%", probs: [0.8, 0.1, 0.1], color: red,    marker: o,   spline_style: "-."}
+  - {label: "DP: ε prob. 10%-80%-10%", probs: [0.1, 0.8, 0.1], color: orange, marker: s,   spline_style: "--"}
+  - {label: "DP: ε prob. 10%-10%-80%", probs: [0.1, 0.1, 0.8], color: blue,   marker: "^", spline_style: ":"}
+  - {label: "No DP", probs: null, color: green}
+plot: {markevery: 15, legend_loc: upper right, legend_fontsize: 11.5, spline: true}

@@ -1,0 +1,35 @@
+# Default settings shared by all experiments (TABLE II of the paper).
+# Experiment configs only list what they change.
+
+data_dir: data/processed      # folder with Consumer1.csv ... Consumer50.csv
+num_clients: 50
+train_end: "2019-10-31"       # training period: 2019-01-01 to 2019-10-31
+test_start: "2019-11-01"      # held-out period: 2019-11-01 onwards
+
+seq_length: 96                # one day of 15-minute readings as input
+output_size: 96               # predict the next day
+stride: 96                    # one window per day
+hidden_dim: 50                # LSTM hidden units
+
+rounds: 300                   # communication rounds
+local_epochs: 2
+batch_size: 32
+client_lr: 0.01               # local SGD learning rate
+grad_clip: 1.0                # max L2 norm of the local gradient
+
+noise_target: data            # data | gradient
+privacy_mode: uniform         # uniform | fixed | dynamic
+epsilon_values: [5, 7, 10]    # choices for fixed / dynamic modes
+
+# How the per-round loss is computed.
+#   last_client_train: RMSE of the global model on the training windows of the
+#                      last client in the round (what the paper figures report)
+#   all_clients_test:  mean RMSE over all clients on the held-out test period
+eval_mode: last_client_train
+
+# If true, gradients are not reset between local mini-batches.
+accumulate_grads: false
+
+record_discounts: true        # also write per-client epsilon and discount per round
+seed: null
+output_dir: results

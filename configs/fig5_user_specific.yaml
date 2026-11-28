@@ -1,0 +1,12 @@
+# Fig. 5: user-specific privacy levels. Each household keeps the same epsilon
+# for all rounds; the share of households per epsilon (5, 7, 10) follows `probs`.
+experiment: fig5_user_specific
+noise_target: data
+privacy_mode: fixed
+epsilon_values: [5, 7, 10]
+runs:
+  - {label: "DP: ε prob. 80%-10%-10%", probs: [0.8, 0.1, 0.1], color: red,    marker: o}
+  - {label: "DP: ε prob. 10%-80%-10%", probs: [0.1, 0.8, 0.1], color: orange, marker: s}
+  - {label: "DP: ε prob. 10%-10%-80%", probs: [0.1, 0.1, 0.8], color: blue,   marker: "^"}
+  - {label: "No DP", probs: null, color: green}
+plot: {markevery: 15, legend_loc: upper right, legend_fontsize: 11}
