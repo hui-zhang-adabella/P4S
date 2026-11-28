@@ -101,6 +101,20 @@ On a MacBook with an Apple M3 Pro (CPU), one communication round with 50 househo
 | Fig. 6 | 4 × 30 | 25 min |
 | Fig. 7 | 4 × 300 | 4 h |
 
+## Results
+
+Figures regenerated from the original experiment logs of the paper.
+
+| Fig. 3: noise on gradients | Fig. 4: noise on local raw data |
+|---|---|
+| ![Fig. 3](assets/fig3.png) | ![Fig. 4](assets/fig4.png) |
+| **Fig. 5: user-specific ε** | **Fig. 6: dynamic ε, 30 rounds** |
+| ![Fig. 5](assets/fig5.png) | ![Fig. 6](assets/fig6.png) |
+
+**Fig. 7: dynamic ε, 300 rounds**
+
+![Fig. 7](assets/fig7.png)
+
 ## Experimental settings
 
 | Parameter | Value |
